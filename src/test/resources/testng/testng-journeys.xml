@@ -1,0 +1,32 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Journeys suite: every multi-step E2E flow in the journeys package.
+
+  parallel="classes" + thread-count="3":
+    * Up to 3 journey CLASSES run concurrently.
+    * @Test methods within the SAME class run sequentially on one thread —
+      important because BaseJourneyTest holds per-test state (ctx, steps) in
+      instance fields. Class-level parallelism gives each running class its own
+      thread, so two methods of one class never race on `ctx`.
+    * Each journey leases its own account from AccountPool, so concurrent classes
+      never act as the same user. Keep thread-count <= the number of pooled
+      accounts.
+-->
+<suite name="OdysseyJourneys" verbose="1" parallel="classes" thread-count="3">
+
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <test name="Journeys">
+        <groups>
+            <run>
+                <include name="journey"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.example.odyssey.journeys"/>
+        </packages>
+    </test>
+
+</suite>

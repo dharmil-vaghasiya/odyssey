@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Single-journey suite: handy when iterating on one flow. Copy this file per
+  journey, or just use `make j01` / `mvn test -Dtest=J01_ShoppingHappyPathTest`.
+-->
+<suite name="OdysseyJ01" verbose="1" parallel="none">
+
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <test name="J01">
+        <classes>
+            <class name="com.example.odyssey.journeys.J01_ShoppingHappyPathTest"/>
+        </classes>
+    </test>
+
+</suite>

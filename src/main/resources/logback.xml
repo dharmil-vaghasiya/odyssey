@@ -1,0 +1,20 @@
+<configuration>
+    <property name="LOG_LEVEL" value="${log.level:-INFO}"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Framework logs follow the configured level (DEBUG in dev, WARN in prod). -->
+    <logger name="com.example.odyssey" level="${LOG_LEVEL}"/>
+
+    <!-- Keep noisy third-party libraries quiet. -->
+    <logger name="io.restassured" level="WARN"/>
+    <logger name="org.apache.http" level="WARN"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

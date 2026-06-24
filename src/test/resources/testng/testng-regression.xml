@@ -1,0 +1,28 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Regression suite (the project default — see <testng.suite> in pom.xml).
+  Runs the full set: every single-endpoint test (group 'regression') AND every
+  end-to-end journey (group 'journey').
+-->
+<suite name="OdysseyRegression" verbose="1" parallel="classes" thread-count="3">
+
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <test name="Regression">
+        <groups>
+            <run>
+                <include name="regression"/>
+                <include name="journey"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.example.odyssey.tests.auth"/>
+            <package name="com.example.odyssey.tests.user"/>
+            <package name="com.example.odyssey.tests.product"/>
+            <package name="com.example.odyssey.journeys"/>
+        </packages>
+    </test>
+
+</suite>

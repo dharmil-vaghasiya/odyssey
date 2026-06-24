@@ -1,0 +1,5 @@
+# Maps a short journey id to its test class (used by the Makefile `jNN` targets).
+# Format: <id>=<SimpleClassName>   →   make j01   runs  mvn test -Dtest=J01_...
+j01=J01_ShoppingHappyPathTest
+j02=J02_CartUpdateTest
+j03=J03_AuthAndProfileTest

@@ -1,0 +1,34 @@
+### Maven / build output ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### Allure / test output ###
+allure-results/
+allure-report/
+.allure/
+
+### Local env overrides (never commit real credentials) ###
+*.local.properties
+
+### Logs ###
+*.log
+logs/
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.ipr
+*.iws
+
+### Eclipse ###
+.classpath
+.project
+.settings/
+.apt_generated/
+.factorypath
+
+### VS Code ###
+.vscode/
+
+### macOS ###
+.DS_Store
